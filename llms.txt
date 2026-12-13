@@ -29,6 +29,7 @@ No account and no Long Road Software server. Checklists stay on the device and, 
 - Hands-free and Siri: https://checkandroll.app/manual/handsfree-and-siri/
 - iCloud and sharing: https://checkandroll.app/manual/icloud-and-sharing/
 - Settings: https://checkandroll.app/manual/settings/
+- Apple Watch: https://checkandroll.app/manual/apple-watch/
 
 ## Key pages
 - Overview and plans: https://checkandroll.app/
