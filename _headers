@@ -15,3 +15,8 @@
 
 https://checkandroll-app.pages.dev/*
   X-Robots-Tag: noindex
+
+# App Review evidence (Check & Roll 1.0, guideline 2.5.4): reachable by link, kept out of search.
+/review/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=86400
