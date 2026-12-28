@@ -7,7 +7,7 @@
 // mediaflowswift.com/api/traffic-stats already reports for every site.
 //
 // Never stored: IP address, full referrer URL or its path, user agent, any id. The IP is only
-// compared in memory with the family's home addresses (EXCLUDE_IPS), like lrs-downloads does.
+// compared in memory with the family's home addresses (HOME_IPS), like lrs-downloads does.
 //
 // Not copied: the `src`/`med`/`cmp` link tagging. It exists so lrs-downloads can credit a
 // download to its source, and this site has no download (the app comes from the App Store).
@@ -122,7 +122,7 @@ export function whoIs(request, env) {
   if (!ua || BOT_UA.test(ua)) return "bot";
   // Every real browser sends these; scripts and most scanners don't.
   if (!request.headers.get("Accept-Language")) return "bot";
-  if (ipExcluded(request.headers.get("CF-Connecting-IP") || "", env.EXCLUDE_IPS || "")) return "us";
+  if (ipExcluded(request.headers.get("CF-Connecting-IP") || "", env.HOME_IPS || "")) return "us";
   return "human";
 }
 
