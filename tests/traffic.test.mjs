@@ -5,7 +5,7 @@ import { sourceOf, mapHost, landingFor, whoIs } from "../functions/_lib/traffic.
 import { onRequest } from "../functions/_middleware.js";
 
 const SITE = "checkandroll.app";
-const ENV = { EXCLUDE_IPS: "50.42.107.18/32,2001:1960:6800:88df::/64" };
+const ENV = { HOME_IPS: "203.0.113.18/32,2001:db8:6800:88df::/64" };
 const PHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
 const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
 const req = (path, h = {}, cf) => {
@@ -62,7 +62,7 @@ test("bots, scripts and the family are kept apart from humans", () => {
   assert.equal(whoIs(req("/", { "User-Agent": "Googlebot/2.1" }), ENV), "bot");
   assert.equal(whoIs(req("/", { "User-Agent": "curl/8.4" }), ENV), "bot");
   assert.equal(whoIs(req("/", { "Accept-Language": "" }), ENV), "bot");
-  assert.equal(whoIs(req("/", { "CF-Connecting-IP": "50.42.107.18" }), ENV), "us");
+  assert.equal(whoIs(req("/", { "CF-Connecting-IP": "203.0.113.18" }), ENV), "us");
 });
 
 test("a landing records source, path, country and device; a request with src is not counted again", () => {
