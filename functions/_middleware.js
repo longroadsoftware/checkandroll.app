@@ -4,11 +4,16 @@
 // (functions/_lib/traffic.js, D1 `lrs-traffic`, daily totals only; LON-3645).
 // Counting never slows or breaks a page: it runs after the response (waitUntil), and every
 // error is caught. With no TRAFFIC binding (a preview, or D1 down) nothing is counted.
+// Repo files that aren't pages (wrangler.jsonc, README.md, tests/...) get a 404 (LRS-11173).
 import { landingFor, recordVisit, chicagoDate } from "./_lib/traffic.js";
+import { isHidden } from "./_lib/hidden.js";
 
 const SITE = "checkandroll.app";
 
 export async function onRequest(context) {
+  if (isHidden(new URL(context.request.url).pathname)) {
+    return new Response("Not found\n", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  }
   const resp = await context.next();
   try {
     const { request, env } = context;
