@@ -99,3 +99,15 @@ test("middleware counts a landing, skips internal clicks, bots go apart, D1 fail
   assert.equal(r.status, 200);
   assert.equal(await r.text(), "<p>hi</p>");
 });
+
+test("a QR scan of /get is counted and still forwarded; our own badge clicks and other redirects are not", async () => {
+  const db = fakeD1();
+  const to = (status) => new Response(null, { status, headers: { Location: "https://apps.apple.com/app/id6825395980" } });
+  const r = await serve(req("/get", { "User-Agent": PHONE }, { country: "US" }), db, to(302));
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("Location"), "https://apps.apple.com/app/id6825395980");
+  await serve(req("/get", { Referer: "https://checkandroll.app/" }), db, to(302));
+  await serve(req("/faq"), db, to(308));
+  assert.equal(db.rows.length, 1);
+  assert.deepEqual(db.rows[0].slice(1), ["checkandroll.app", "human", "direct", "", "", "/get", "us", "mobile"]);
+});

@@ -18,7 +18,9 @@ export async function onRequest(context) {
   try {
     const { request, env } = context;
     const type = resp.headers.get("Content-Type") || "";
-    if (env.TRAFFIC && resp.status === 200 && type.startsWith("text/html")) {
+    // /get is the QR code's address: it forwards to the App Store, so it is counted as landing "/get".
+    const isGet = new URL(request.url).pathname === "/get" && resp.status === 302;
+    if (env.TRAFFIC && (isGet || (resp.status === 200 && type.startsWith("text/html")))) {
       const landing = landingFor(request, env, SITE);
       if (landing) {
         context.waitUntil(recordVisit(env.TRAFFIC, SITE, chicagoDate(), landing).catch((e) => console.error("visit count failed", String(e))));
